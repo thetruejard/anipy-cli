@@ -47,6 +47,7 @@ SEARCH_QURY = """
             {
                 _id,
                 name,
+                thumbnail,
                 availableEpisodes
             }
         }
@@ -177,13 +178,14 @@ class AllAnimeProvider(BaseProvider):
             for a in provider_results:
                 name = a["name"]
                 identifier = a["_id"]
+                image = a["thumbnail"]
                 languages = {LanguageTypeEnum.SUB}
                 if a["availableEpisodes"]["dub"] > 0:
                     languages |= {LanguageTypeEnum.DUB}
 
                 results.append(
                     ProviderSearchResult(
-                        identifier=identifier, name=name, languages=languages
+                        identifier=identifier, name=name, image=image, languages=languages
                     )
                 )
             page += 1

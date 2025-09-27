@@ -208,6 +208,7 @@ class AnimekaiProvider(BaseProvider):
                     continue
 
                 name = a.find("a", class_="title")["title"]
+                image = a.find("img")["data-src"]
                 languages = {LanguageTypeEnum.SUB}
                 has_dub = a.find("span", class_="dub")
                 if has_dub is not None:
@@ -215,7 +216,7 @@ class AnimekaiProvider(BaseProvider):
 
                 results.append(
                     ProviderSearchResult(
-                        identifier=identifier, name=name, languages=languages
+                        identifier=identifier, name=name, image=image, languages=languages
                     )
                 )
 

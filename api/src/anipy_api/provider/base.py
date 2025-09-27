@@ -42,6 +42,7 @@ class ProviderSearchResult:
 
     identifier: str
     name: str
+    image: Optional[str]
     languages: Set[LanguageTypeEnum]
 
     def __hash__(self) -> int:
